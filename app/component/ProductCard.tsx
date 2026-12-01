@@ -1,18 +1,34 @@
 import Link from "next/link";
 import type { Product } from "../data/product";
 
-// The card takes one typed product as a prop.
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/products/${product.id}`} className="card">
-      <div className="card-art" style={{ background: product.accent }}>
-        <span className="card-emoji">{product.emoji}</span>
+    <Link
+      href={`/products/${product.id}`}
+      style={{
+        border: "1px solid #ddd",
+        borderRadius: 12,
+        color: "inherit",
+        overflow: "hidden",
+        textDecoration: "none",
+      }}
+    >
+      <div
+        style={{
+          aspectRatio: "4 / 3",
+          backgroundColor: product.accent,
+          display: "grid",
+          fontSize: 64,
+          placeItems: "center",
+        }}
+      >
+        {product.emoji}
       </div>
-      <div className="card-body">
-        <span className="card-category">{product.category}</span>
-        <h2 className="card-name">{product.name}</h2>
-        <p className="card-tagline">{product.tagline}</p>
-        <span className="card-price">${product.price}</span>
+      <div style={{ padding: 16 }}>
+        <p style={{ margin: "0 0 4px", opacity: 0.7 }}>{product.category}</p>
+        <h2 style={{ margin: "0 0 8px" }}>{product.name}</h2>
+        <p style={{ margin: "0 0 12px" }}>{product.tagline}</p>
+        <strong>₹{product.price}</strong>
       </div>
     </Link>
   );
