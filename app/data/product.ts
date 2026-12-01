@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
-  accent: string; // card art background color
+  accent: string;
   description: string;
   specs: string[];
 }
@@ -35,10 +35,80 @@ export const products: Product[] = [
       "Compact earbuds with active noise cancellation and an eight-hour battery.",
     specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
   },
-  // Add a few more of your own: aim for 6 to 8 products across the categories.
+  {
+    id: "cloud-step",
+    name: "Cloud Step",
+    tagline: "Comfortable shoes for everyday walks.",
+    price: 109,
+    category: "Sneakers",
+    emoji: "👟",
+    accent: "#83b7a0",
+    description:
+      "A comfortable walking shoe with a soft sole and a breathable mesh upper.",
+    specs: ["Mesh upper", "Cushioned sole", "Lightweight", "Unisex sizing"],
+  },
+  {
+    id: "studio-headphones",
+    name: "Studio Headphones",
+    tagline: "Clear sound for work, travel, and music.",
+    price: 149,
+    category: "Audio",
+    emoji: "🎧",
+    accent: "#d28c6c",
+    description:
+      "Over-ear headphones with comfortable padding and a foldable design.",
+    specs: ["Wireless", "30h battery", "Foldable design", "USB-C charging"],
+  },
+  {
+    id: "orbit-watch",
+    name: "Orbit Watch",
+    tagline: "Simple everyday tracking on your wrist.",
+    price: 179,
+    category: "Wearables",
+    emoji: "⌚",
+    accent: "#72a7c9",
+    description:
+      "A lightweight smartwatch for tracking activity, sleep, and notifications.",
+    specs: ["Activity tracking", "Sleep tracking", "Water resistant", "5-day battery"],
+  },
+  {
+    id: "fit-band",
+    name: "Fit Band",
+    tagline: "A lightweight band for daily activity.",
+    price: 59,
+    category: "Wearables",
+    emoji: "⌚",
+    accent: "#d28cac",
+    description:
+      "A simple fitness band that tracks steps and daily movement.",
+    specs: ["Step tracking", "Heart-rate monitor", "Water resistant", "7-day battery"],
+  },
+  {
+    id: "pocket-projector",
+    name: "Pocket Projector",
+    tagline: "Take movie night with you.",
+    price: 229,
+    category: "Gadgets",
+    emoji: "📽️",
+    accent: "#9b9b6c",
+    description:
+      "A compact projector for watching videos at home or while travelling.",
+    specs: ["Compact size", "HD input", "Built-in speaker", "USB-C power"],
+  },
+  {
+    id: "snap-charger",
+    name: "Snap Charger",
+    tagline: "A compact charger for your everyday devices.",
+    price: 39,
+    category: "Gadgets",
+    emoji: "🔌",
+    accent: "#6caeae",
+    description:
+      "A small USB-C charger that is easy to carry in a bag or pocket.",
+    specs: ["USB-C port", "Fast charging", "Compact design", "Overheat protection"],
+  },
 ];
 
-// Helper: look up one product by its id. Returns undefined if not found.
 export function getProduct(id: string): Product | undefined {
-  return products.find((p) => p.id === id);
+  return products.find((product) => product.id === id);
 }

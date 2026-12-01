@@ -1,28 +1,25 @@
-// app/page.tsx
+"use client";
+
 import ProductCard from "./component/ProductCard";
-import { products } from "./data/product";
+import { useProducts } from "./context/ProductContext";
 
 export default function HomePage() {
+  const { products } = useProducts();
+
   return (
-    <main className="container">
-      <header className="hero">
-        <h1 className="hero-title">ShipYard</h1>
-        <p className="hero-sub">Gear for people who build, run, and explore.</p>
-      </header>
-
-      <section>
-        <div className="section-head">
-          <h2 className="section-title">All products</h2>
-          <span className="section-count">{products.length} items</span>
-        </div>
-
-        {/* One card per product, straight from the data. */}
-        <div className="grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+    <main style={{ margin: "0 auto", maxWidth: 1100, padding: 24 }}>
+      <h1>ShipYard Products</h1>
+      <div
+        style={{
+          display: "grid",
+          gap: 20,
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        }}
+      >
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
     </main>
   );
 }
