@@ -5,6 +5,7 @@ export interface Product {
   price: number;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
+  image: string;
   accent: string;
   description: string;
   specs: string[];
@@ -18,6 +19,7 @@ export const products: Product[] = [
     price: 129,
     category: "Sneakers",
     emoji: "👟",
+    image: "/images/wave-runner.svg",
     accent: "#6c8cff",
     description:
       "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
@@ -30,6 +32,7 @@ export const products: Product[] = [
     price: 89,
     category: "Audio",
     emoji: "🎧",
+    image: "/images/pulse-buds.svg",
     accent: "#a06cff",
     description:
       "Compact earbuds with active noise cancellation and an eight-hour battery.",
@@ -42,6 +45,7 @@ export const products: Product[] = [
     price: 109,
     category: "Sneakers",
     emoji: "👟",
+    image: "/images/cloud-step.svg",
     accent: "#83b7a0",
     description:
       "A comfortable walking shoe with a soft sole and a breathable mesh upper.",
@@ -54,6 +58,7 @@ export const products: Product[] = [
     price: 149,
     category: "Audio",
     emoji: "🎧",
+    image: "/images/studio-headphones.svg",
     accent: "#d28c6c",
     description:
       "Over-ear headphones with comfortable padding and a foldable design.",
@@ -66,6 +71,7 @@ export const products: Product[] = [
     price: 179,
     category: "Wearables",
     emoji: "⌚",
+    image: "/images/orbit-watch.svg",
     accent: "#72a7c9",
     description:
       "A lightweight smartwatch for tracking activity, sleep, and notifications.",
@@ -78,6 +84,7 @@ export const products: Product[] = [
     price: 59,
     category: "Wearables",
     emoji: "⌚",
+    image: "/images/fit-band.svg",
     accent: "#d28cac",
     description:
       "A simple fitness band that tracks steps and daily movement.",
@@ -90,6 +97,7 @@ export const products: Product[] = [
     price: 229,
     category: "Gadgets",
     emoji: "📽️",
+    image: "/images/pocket-projector.svg",
     accent: "#9b9b6c",
     description:
       "A compact projector for watching videos at home or while travelling.",
@@ -102,6 +110,7 @@ export const products: Product[] = [
     price: 39,
     category: "Gadgets",
     emoji: "🔌",
+    image: "/images/snap-charger.svg",
     accent: "#6caeae",
     description:
       "A small USB-C charger that is easy to carry in a bag or pocket.",
