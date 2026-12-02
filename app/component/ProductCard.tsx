@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/product";
 
@@ -18,16 +19,32 @@ export default function ProductCard({ product }: { product: Product }) {
           aspectRatio: "4 / 3",
           backgroundColor: product.accent,
           display: "grid",
-          fontSize: 64,
           placeItems: "center",
         }}
       >
-        {product.emoji}
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={460}
+          height={345}
+          unoptimized
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+          }}
+        />
       </div>
+
       <div style={{ padding: 16 }}>
-        <p style={{ margin: "0 0 4px", opacity: 0.7 }}>{product.category}</p>
+        <p style={{ margin: "0 0 4px", opacity: 0.7 }}>
+          {product.category}
+        </p>
+
         <h2 style={{ margin: "0 0 8px" }}>{product.name}</h2>
+
         <p style={{ margin: "0 0 12px" }}>{product.tagline}</p>
+
         <strong>₹{product.price}</strong>
       </div>
     </Link>
